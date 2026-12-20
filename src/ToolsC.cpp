@@ -205,10 +205,14 @@ Eigen::MatrixXd cseffC(Eigen::MatrixXd x, Eigen::MatrixXd y, Eigen::MatrixXd bet
 Eigen::MatrixXd allcseffC(Eigen::MatrixXd x, Eigen::MatrixXd ally, double m, Eigen::VectorXd tm, double s, 
                    Eigen::MatrixXd beta, double hx, double hy, double h){
   
-  Eigen::MatrixXd delta = ally.row(1);
-  delta = delta.transpose();
-  for(int ss=0; ss<m; ss++){
-    delta(ss,0) = tm(ss) - tm(ss-1);
+  // Modified
+  // Compute time increments from a zero left endpoint.
+  Eigen::MatrixXd delta(static_cast<int>(m), 1);
+  delta(0, 0) = tm(0);
+  
+  // Modified
+  for(int ss=0; ss<m-1; ss++){
+    delta(ss+1,0) = tm(ss+1) - tm(ss);
   }
   Eigen::MatrixXd kern = knC(delta, h);
   
